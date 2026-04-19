@@ -1,0 +1,17 @@
+<h2>Task 7: Number of Students per City</h2>
+<table border="1">
+    <tr>
+        <th>City Name</th>
+        <th>Number of Students</th>
+    </tr>
+    {% for city in cities %}
+    <tr>
+        <td>{{ city.address__city }}</td>
+        <td>{{ city.student_count }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No student data found. Please add students in Admin.</td>
+    </tr>
+    {% endfor %}
+</table>

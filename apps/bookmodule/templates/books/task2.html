@@ -1,0 +1,8 @@
+<h2>Task 2: Edition > 3 & Title contains 'qu'</h2>
+<ul>
+    {% for book in books %}
+        <li>{{ book.title }} (Edition: {{ book.edition }})</li>
+    {% empty %}
+        <li>No books match these criteria.</li>
+    {% endfor %}
+</ul>
