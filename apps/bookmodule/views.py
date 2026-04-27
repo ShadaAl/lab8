@@ -16,7 +16,7 @@ def complex_query(request):
 from django.shortcuts import render
 from django.db.models import Q, Avg, Max, Min, Sum, Count
 from .models import Book, Student
-
+"""
 def task1(request):
     books = Book.objects.filter(price__lte=80)
     return render(request, 'books/task1.html', {'books': books})
@@ -48,3 +48,46 @@ def task5(request):
 def task7(request):
     cities = Student.objects.values('address__city').annotate(student_count=Count('id'))
     return render(request, 'books/task7.html', {'cities': cities})
+"""
+from django.shortcuts import render
+from django.db.models import Sum, Avg, Max, Min, Count, Q, F, ExpressionWrapper, FloatField
+from .models import Book, Publisher
+
+def task1(request):
+    total_stock = Book.objects.aggregate(total=Sum('quantity'))['total'] or 1
+    books = Book.objects.annotate(
+        availability_percentage=ExpressionWrapper((F('quantity') * 100.0) / total_stock, output_field=FloatField())
+    )
+    return render(request, 'books/lab9/task1.html', {'books': books})
+
+def task2(request):
+    publishers = Publisher.objects.annotate(total_book_stock=Sum('book__quantity'))
+    return render(request, 'books/lab9/task2.html', {'publishers': publishers})
+
+def task3(request):
+    publishers = Publisher.objects.annotate(oldest_book=Min('book__pubdate'))
+    return render(request, 'books/lab9/task3.html', {'publishers': publishers})
+
+def task4(request):
+    publishers = Publisher.objects.annotate(
+        avg_price=Avg('book__price'),
+        min_price=Min('book__price'),
+        max_price=Max('book__price')
+    )
+    return render(request, 'books/lab9/task4.html', {'publishers': publishers})
+
+def task5(request):
+    publishers = Publisher.objects.annotate(
+        high_rated_count=Count('book', filter=Q(book__rating__gt=3))
+    )
+    return render(request, 'books/lab9/task5.html', {'publishers': publishers})
+
+def task6(request):
+    publishers = Publisher.objects.annotate(
+        filtered_count=Count('book', filter=Q(
+            book__price__gt=50,
+            book__quantity__gte=1,
+            book__quantity__lt=5
+        ))
+    )
+    return render(request, 'books/lab9/task6.html', {'publishers': publishers})

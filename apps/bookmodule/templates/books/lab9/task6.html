@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 6</title>
+</head>
+<body>
+    <h1>Task 6: Filtered Books Count (Price > 50 & Qty 1-5)</h1>
+    
+    <table border="1">
+        <tr>
+            <th>Publisher</th>
+            <th>Count of Matching Books</th>
+        </tr>
+        {% for pub in publishers %}
+        <tr>
+            <td>{{ pub.name }}</td>
+            <td>{{ pub.filtered_count }}</td> </tr>
+        {% endfor %}
+    </table>
+    
+</body>
+</html>

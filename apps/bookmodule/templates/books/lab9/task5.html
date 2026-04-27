@@ -1,0 +1,6 @@
+<h2>Task 5: Highly Rated Books Count</h2>
+<ul>
+    {% for pub in publishers %}
+    <li>{{ pub.name }}: <strong>{{ pub.high_rated_count }}</strong> books with rating > 3.</li>
+    {% endfor %}
+</ul>
