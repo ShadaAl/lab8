@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Book - Part 2</title>
+</head>
+<body>
+    <h2>تعديل الكتاب: {{ book.title }}</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div style="background-color: #fff3e0; padding: 20px; border-radius: 5px; width: 400px;">
+            {{ form.as_p }}
+        </div>
+
+        <br>
+        <button type="submit" style="padding: 10px 20px; background-color: green; color: white;">Update Changes</button>
+        <a href="{% url 'list_books_p2' %}">Back to List</a>
+    </form>
+</body>
+</html>

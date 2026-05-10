@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>List Books - Part 2</title>
+</head>
+<body>
+    <h2>قائمة الكتب (Part 2 - Django Forms)</h2>
+    
+    <table border="1" style="width: 80%; border-collapse: collapse;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th>ID</th>
+                <th>Title</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.id }}</td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.price }}</td>
+                <td>{{ book.quantity }}</td>
+                <td>
+                    <!-- روابط العمليات للبارت الثاني -->
+                    <a href="{% url 'edit_book_p2' book.id %}">Edit</a> | 
+                    <a href="{% url 'delete_book_p2' book.id %}" onclick="return confirm('هل أنت متأكد من الحذف؟')">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">لا توجد كتب مضافة حالياً.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="{% url 'add_book_p2' %}">Add a New Book (Using Form)</a>
+</body>
+</html>

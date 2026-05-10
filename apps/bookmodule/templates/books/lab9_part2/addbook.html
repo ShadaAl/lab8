@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Book - Part 2</title>
+</head>
+<body>
+    <h2>إضافة كتاب جديد (Django Forms)</h2>
+    
+    <form method="POST">
+        {% csrf_token %} <!-- ضروري جداً للأمان -->
+        
+        <div style="background-color: #f9f9f9; padding: 20px; border-radius: 5px; width: 400px;">
+            {{ form.as_p }} <!-- يطبع الحقول والتحقق من الأخطاء تلقائياً -->
+        </div>
+
+        <br>
+        <button type="submit" style="padding: 10px 20px; background-color: blue; color: white;">Save Book</button>
+        <a href="{% url 'list_books_p2' %}">Cancel</a>
+    </form>
+</body>
+</html>

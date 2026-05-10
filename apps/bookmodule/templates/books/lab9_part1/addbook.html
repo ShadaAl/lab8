@@ -1,0 +1,10 @@
+<h2>Add New Book</h2>
+<form method="POST">
+    {% csrf_token %} 
+    <p>Title: <input type="text" name="title" required></p>
+    <p>Price: <input type="number" name="price" step="0.01" required></p>
+    <p>Quantity: <input type="number" name="quantity" required></p>
+    <p>Rating: <input type="number" name="rating" min="1" max="5"></p>
+    <button type="submit">Add</button>
+</form>
+<a href="{% url 'list_books_p1' %}">Cancel</a>
