@@ -1,11 +1,15 @@
 from django.db import models
+
+
 class Publisher(models.Model):
     name = models.CharField(max_length=200)
     location = models.CharField(max_length=300)
 
+
 class Author(models.Model):
     name = models.CharField(max_length=200)
     DOB = models.DateField(null=True)
+
 
 class Book(models.Model):
     title = models.CharField(max_length=100)
@@ -15,13 +19,14 @@ class Book(models.Model):
     rating = models.SmallIntegerField(default=1)
     publisher = models.ForeignKey(Publisher, null=True, on_delete=models.SET_NULL)
     authors = models.ManyToManyField(Author)
-    
+
 
 class Address(models.Model):
     city = models.CharField(max_length=100)
 
     def __str__(self):
         return self.city
+
 
 class Student(models.Model):
     name = models.CharField(max_length=100)
@@ -30,6 +35,27 @@ class Student(models.Model):
 
     def __str__(self):
         return self.name
-        
+
+
 class Meta:
-    db_table = 'apps_bookmodule_book'
+    db_table = "apps_bookmodule_book"
+
+
+# Many-to-Many
+class Address2(models.Model):
+    city = models.CharField(max_length=100)
+    street = models.CharField(max_length=100)
+
+    def __str__(self):
+        return f"{self.city}, {self.street}"
+
+
+class Student2(models.Model):
+    name = models.CharField(max_length=100)
+    addresses = models.ManyToManyField(Address2)
+
+
+# جدول الصور
+class UserProfile(models.Model):
+    username = models.CharField(max_length=100)
+    profile_pic = models.ImageField(upload_to="profiles/")  #

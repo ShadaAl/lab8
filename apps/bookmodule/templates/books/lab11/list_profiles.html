@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profiles List</title>
+</head>
+<body>
+    <h2>User Profiles</h2>
+    <div style="display: flex; flex-wrap: wrap;">
+        {% for profile in profiles %}
+        <div style="margin: 10px; text-align: center;">
+            <p>{{ profile.username }}</p>
+            {% if profile.profile_pic %}
+                <img src="{{ profile.profile_pic.url }}" width="150">
+            {% else %}
+                <p>No Image</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    <br>
+    <a href="{% url 'upload_profile' %}">Upload New Profile</a>
+</body>
+</html>
